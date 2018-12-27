@@ -1,1 +1,1 @@
-# Contributing Guide
+Placeholder for guide to contributing.
