@@ -1,4 +1,6 @@
+This document provides a quick overview of the framework but for a more in depth understanding take a look at the JavaDoc for the API.
 
+  
 ### API
 This modules contains the API for the framework and includes a lot of documentation about how each component should be
 interacting with each other.  This contains the interfaces that will be implemented by the core implementation and 
@@ -19,20 +21,15 @@ Pull Requests are welcome for adding any other implementations for frameworks or
 try to use RxJava for your `MessageBroker` implementation you could add this in the core package for others to use.
 
 ## Architecture
-As can be seen in [java-dynamic-sqs-listener-api](./java-dynamic-sqs-listener-api) the listener has been divided into
+As can be seen in [java-dynamic-sqs-listener-api](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/tree/master/java-dynamic-sqs-listener-api) the listener has been divided into
 four main responsibilities. Each of these have been built with no reliance on each other and therefore the consumer
 can use or interchange the implementations of any of these with ease.
 
-### [Message Retriever](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/retriever)
-The message retriever is one of the most important parts of the architecture and it has the responsibility of figuring
-out how to obtain new messages from the queue. The [MessageRetriever](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/retriever/MessageRetriever.java)
-and [AsyncMessageRetriever](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/retriever/AsyncMessageRetriever.java)
-API has been kept to a bare minimum and so the complexity for how it wants to handle obtaining the messages is kept
-internal to the implementation. Note that the `MessageRetriever` must be thread safe as there could be multiple threads
-all requesting messages to process.
+### Message Retriever
+The [MessageRetriever](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/tree/master/java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/retriever) has a simple API in that it only exposes methods to obtain a message from the queue and it makes no requirements on how it should get these messages from the SQS queue. This allows for ability to optimise the retrieval of messages by batching requests or pre-fetching messages. Note that the `MessageRetriever` must be thread safe as there could be multiple threads all requesting for messages to process.
 
-### [Message Processor](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/processor)
-The [MessageProcessor](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/processor/MessageProcessor.java)
+### Message Processor
+The [MessageProcessor](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/tree/master/java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/processor/MessageProcessor.java)
 is the part that handles how it should process the message that has been obtained from the SQS queue. It will take the
 message and run it through a Java method that will handle the message. This has the responsibility of resolving any
 arguments for the method and how the message should be marked as successfully processed, e.g. delete the message from
