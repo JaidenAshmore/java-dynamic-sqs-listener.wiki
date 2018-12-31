@@ -21,15 +21,16 @@ Core implementations of the `MessageProcessor` include:
 - [DefaultMessageProcessor](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/blob/master/java-dynamic-sqs-listener-core/src/main/java/com/jashmore/sqs/processor/DefaultMessageProcessor.java): default implementation that calls out to a `ArgumentResolverService` to resolve the arguments and calls the method.
 - [RetryableMessageProcessor](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/blob/master/java-dynamic-sqs-listener-core/src/main/java/com/jashmore/sqs/processor/retryable/RetryableMessageProcessor.java): implementation that will retry if there was a failure to process the message (an exception was thrown). This is useful if there is no redrive policy on your queue and it is desirable to just try again.
 
-### Argument Resolvers
-The message processor above needs a way to know how arguments in the method should be populated, for example, if the
-method wants to know the message id for this message how does this get populated. This is the responsibility of the
-[ArgumentResolverService](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/argument/ArgumentResolverService.java)
-which will be able to look at the method parameters and resolve the arguments from this message being processed.  To
-increase testability and extensibility the [ArgumentResolver](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/argument/ArgumentResolver.java)
+### ArgumentResolverService
+The The
+[ArgumentResolverService](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/blob/master/java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/argument/ArgumentResolverService.java) is used to populate the parameters of a method being executed by the MessageProcessor with details about the message. For example, a parameter with the [@Payload](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/blob/master/java-dynamic-sqs-listener-core/src/main/java/com/jashmore/sqs/argument/payload/Payload.java) annotation will be resolved with the body of the message cast to that type.
+
+The implementations of the `ArgumentResolverService` include:
+- [DelegatingArgumentResolverService](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/blob/master/java-dynamic-sqs-listener-core/src/main/java/com/jashmore/sqs/argument/DelegatingArgumentResolverService.java): this implementation delegates to specific [ArgumentResolver](https://github.com/JaidenAshmore/java-dynamic-sqs-listener/blob/master/java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/argument/ArgumentResolver.java)s that have the responsibility of handling an individual type of argument resolution. See below for the core `ArgumentResolver`s available.
+- 
 is used to handle each different type of argument, for example the
 [PayloadArgumentResolver](./java-dynamic-sqs-listener-core/src/main/java/com/jashmore/sqs/argument/payload/PayloadArgumentResolver.java)
-which populates arguments annotated with [@Payload](./java-dynamic-sqs-listener-core/src/main/java/com/jashmore/sqs/argument/payload/Payload.java)
+which populates arguments annotated with 
 by parsing the message body into that argument.
 
 ### [Message Broker](./java-dynamic-sqs-listener-api/src/main/java/com/jashmore/sqs/broker)
